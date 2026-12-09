@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "For every $a,f\\in[0,1]$, let $\\mathcal Q_{\\mathbb C}(a,f)$ consist of the complex qubit channels $Q$ such that the diagonals of $Q(E_{00})$ and $Q(E_{11})$ are $(a,1-a)$ and $(f,1-f)$ respectively. Here $E_{ii}$ is the projection onto the $i$th standard basis vector of $\\mathbb C^2$, with $i\\in\\{0,1\\}$. The paper writes the underlying classical transition matrix with rows $(1-a,a)$ and $(1-f,f)$.\n\nFor each $Q$, define its trace-distance contraction coefficient by\n$$\n\\eta^{\\mathrm{Tr}}(Q)=\\sup_{\\rho,\\sigma}\n\\frac{\\lVert Q(\\rho)-Q(\\sigma)\\rVert_1}{\\lVert\\rho-\\sigma\\rVert_1},\n$$\nwhere $\\rho,\\sigma$ range over all qubit density states and equal pairs contribute zero.\n\nConjecture 1 asserts that\n$$\n\\inf_{Q\\in\\mathcal Q_{\\mathbb C}(a,f)}\\eta^{\\mathrm{Tr}}(Q)=|a-f|,\n$$\nthe trace-distance contraction coefficient of the underlying classical channel. The Lean target expresses the attained form of this equality. Every $Q$ in the fiber satisfies $\\eta^{\\mathrm{Tr}}(Q)\\ge |a-f|$, and some $Q$ in the fiber satisfies $\\eta^{\\mathrm{Tr}}(Q)=|a-f|$.",
@@ -31,9 +31,9 @@
         ],
         "locator": "§3.3, question (ii), p. 16, and Conjecture 1, p. 17. See the introduction, p. 2, for the coefficient and §2.1, equation (2), p. 6, for the channel parameters.",
         "path": "README.md",
-        "prior_credit": "Attila Lovas and Attila Andai posed the infimum conjecture in arXiv:1607.01215v1. The paper reports numerical evidence for unital channels. The cited TrureTuring declaration proves the lower bound and attainment for the full complex CPTP fiber for all parameters in the closed unit interval.",
-        "revision": "b6fde77a62624d3d6a593c69a27dec61fde8e947",
-        "sha256": "7be93069f7d4ebe0c09ac5c3fdb726bf07e76798f59ebbe197b14ba1342cf1a1"
+        "prior_credit": "Attila Lovas and Attila Andai posed question (ii) and stated Conjecture 1 in arXiv:1607.01215v1. On the full complex CPTP domain of their opening definition, equation (7) gives the universal lower bound and the channel family in the proof of Theorem 5 attains it at d = e = 0. Their numerical study concerns unital channels. The cited TrureTuring declaration gives a fixed Lean proof of the lower bound and attainment for all parameters in the closed unit interval.",
+        "revision": "0568ba7afebe25867d0ff6c14ebb4e5c262421b1",
+        "sha256": "4a9f636fac36ce403c2b1d890c194be98d911fa80c8e9ac52837a85d6c992eb5"
       },
       "state": "preparing",
       "target_digest": "4112e17e9c7fc625695a1d1647495faa5cd20105b96e73490a5de5317671d596"
