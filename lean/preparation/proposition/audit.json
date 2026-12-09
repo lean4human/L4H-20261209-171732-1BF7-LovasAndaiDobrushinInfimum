@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The four weak inequalities admit both zero and one independently for either parameter.",
+      "clause": "parameters",
+      "conclusion": "The least-value conclusion is required for each admissible pair, including pairs with unequal parameters.",
+      "definitions": "The four weak inequalities give membership of both parameters in the real closed unit interval.",
+      "dependencies": "The parameter domain uses real order and the explicit range beside equation (2) in the fixed source.",
+      "hypotheses": "Equation (2) on page 6 explicitly puts a and f in [0,1]. Section 3.3 uses the same parameters.",
+      "nonvacuity": "Every allowed parameter pair gives nonnegative entries summing to one in each classical row.",
+      "quantifiers": "Two independent real parameters are quantified before any channel or state variables.",
+      "scope_and_credit": "Lovas and Andai fix these parameters. The full domain includes the channels covered by their unital simulations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure and singular density matrices are included, alongside all mixed states.",
+      "clause": "states",
+      "conclusion": "The state subtype gives the domain for both variables in the trace-norm quotient.",
+      "definitions": "State is the subtype of positive semidefinite complex two-by-two matrices of trace one.",
+      "dependencies": "Mathlib supplies the positive order and trace on complex matrices of dimension two.",
+      "hypotheses": "The source introduction imposes unit trace and positive semidefiniteness, which entails self-adjointness.",
+      "nonvacuity": "The two standard basis projectors are distinct positive semidefinite trace-one matrices.",
+      "quantifiers": "The coefficient ranges independently over every ordered pair of complex qubit states.",
+      "scope_and_credit": "The source distinguishes real and complex qubits. Conjecture 1 specifies the complex fiber.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The CPTP domain includes maps with singular Choi matrices, including channels with deterministic output for a basis state.",
+      "clause": "channels",
+      "conclusion": "The CPTP structure gives exactly the complex qubit channels with which the definition of the coefficient begins.",
+      "definitions": "Channel packages complete positivity of the complex-linear map and trace preservation.",
+      "dependencies": "The finite-dimensional Choi characterization identifies complete positivity with positive semidefiniteness of the Choi matrix.",
+      "hypotheses": "Section 2.1 opens with Q ≥ 0. The proof of Theorem 5 uses weak inequalities on the entries of its exhibited Choi family.",
+      "nonvacuity": "The d = e = 0 member of the family on page 17 is CPTP for all admissible parameters.",
+      "quantifiers": "Trace preservation applies to every complex two-by-two matrix for each channel.",
+      "scope_and_credit": "The introduction defines channels as CPTP and p. 6 opens with Q ≥ 0. The paper also uses positive-definite language and Q > 0 for the volume parametrization. The weak inequalities in the proof of Theorem 5 include singular Choi matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four constraints handle equal classical rows and deterministic transitions without a separate case.",
+      "clause": "classical-fiber",
+      "conclusion": "The equalities fix classical transition probabilities while the off-diagonal outputs can vary subject to CPTP.",
+      "definitions": "The two Matrix.single expressions are the standard basis projections. Their output diagonals are exactly the two Choi block diagonals in equation (2).",
+      "dependencies": "The definition act converts CStarMatrix arguments and values to the same coordinate matrices used to read the Choi blocks.",
+      "hypotheses": "The source on page 16 lists the classical rows with both columns reversed relative to equation (2) in basis order. The common output-label swap preserves the classical contraction coefficient.",
+      "nonvacuity": "The family on page 17 at d = e = 0 has all four required diagonal entries for each admissible parameter pair.",
+      "quantifiers": "For each fixed a and f the four diagonal constraints apply to every candidate channel.",
+      "scope_and_credit": "Equation (2) and Section 3.3 determine the fiber. The complex fiber includes general channels and contains the real and unital examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive functional calculus applies to singular positive matrices and yields zero for the zero matrix.",
+      "clause": "trace-norm",
+      "conclusion": "The same trace norm is applied to the output difference and the input difference, respectively.",
+      "definitions": "The positive square root of X conjugate-transpose times X gives the matrix absolute value, and the trace of that square root is real.",
+      "dependencies": "The Lean definition uses Mathlib continuous functional calculus, trace, and the real part of the complex scalar.",
+      "hypotheses": "Page 2 uses the trace of the absolute value in both slots. A common factor of one half in trace distance cancels.",
+      "nonvacuity": "The difference of the two basis projectors has trace norm two, giving a positive denominator for that input pair.",
+      "quantifiers": "The trace norm is defined on every complex two-by-two matrix used in the ratio.",
+      "scope_and_credit": "The ratio implements the Lovas and Andai coefficient. The formula makes the trace of the matrix absolute value explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Total real division counts equal pairs as zero. Distinct states have positive denominator and nonnegative ratio, so including zero preserves the supremum.",
+      "clause": "coefficient",
+      "conclusion": "The real supremum is the coefficient displayed in the paper on page 2 and used in the final image set.",
+      "definitions": "The numerator takes the norm of the difference of the two mapped states and the denominator takes the norm of the input difference.",
+      "dependencies": "The use of a real supremum has a nonempty bounded ratio set, with the same equal-pair convention as the fixed Lean declaration.",
+      "hypotheses": "The channel is CPTP and inputs are density matrices. Trace-distance contractivity bounds the ratio set above by one.",
+      "nonvacuity": "The two distinct basis projectors produce an admissible ratio for every channel, and equal pairs also add a real value.",
+      "quantifiers": "The ratio set consists of the quotients from all ordered pairs of qubit states for each fixed channel.",
+      "scope_and_credit": "The coefficient comes from the source introduction. Counting equal state pairs as zero makes the paper’s implicit denominator convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a = f the diagonal channel has coefficient zero. At opposite endpoints its coefficient is one. The construction includes parameters for which some Choi diagonal entries vanish.",
+      "clause": "least-value",
+      "conclusion": "Membership establishes attainment of |a-f|. The other field gives η ≥ |a-f| for every compatible channel.",
+      "definitions": "IsLeast requires membership of the proposed value in the coefficient image and comparison with every other value in that image.",
+      "dependencies": "On p. 15, the coefficient is the largest singular value of the Bloch matrix T. Equation (7) gives T₃₃ = a-f. Its absolute value is at most the operator norm, so every channel in the complex CPTP fiber has coefficient at least |a-f|.",
+      "hypotheses": "The fiber uses arbitrary closed-interval parameters and all complex CPTP channels with the prescribed basis transition probabilities.",
+      "nonvacuity": "In the proof of Theorem 5 on p. 17, d = e = 0 satisfies the weak inequalities e² ≤ (1-a)f and d² ≤ a(1-f). The Choi matrix is diag(a, 1-a, f, 1-f). It is positive semidefinite and its diagonal blocks each have trace one. The displayed coefficient max(|d+e|, |d-e|, |a-f|) equals |a-f| in this case for all a,f in [0,1].",
+      "quantifiers": "For every admissible parameter pair, all compatible channels meet the lower bound and at least one compatible channel attains it.",
+      "scope_and_credit": "The authors explicitly state Conjecture 1. Their equation (7) and the endpoint of the family in the proof of Theorem 5 imply the attained equality. TrureTuring supplies the fixed Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6b72a9e250858b84034b19660a35f662e2019706482f14bc862bd1cab210f1d",
+  "repository": "lean4human/L4H-20261209-171732-1BF7-LovasAndaiDobrushinInfimum",
+  "reviewer_operation": "site-review--4H-P0OX6_DL3nHI6VgjbqNCqleaHQxLZ8fq-C15xas",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the closed parameter domain, states, channels, prescribed diagonals, trace norm, coefficient and attained least value. Section 3.3 question (ii) and Conjecture 1 specify the infimum. On p. 15, the coefficient is the largest singular value of the Bloch matrix T. Equation (7) gives T₃₃ = a-f. Its absolute value is at most the operator norm, so every channel in the complex CPTP fiber has coefficient at least |a-f|. In the proof of Theorem 5 on p. 17, d = e = 0 satisfies the weak inequalities e² ≤ (1-a)f and d² ≤ a(1-f). The Choi matrix is diag(a, 1-a, f, 1-f). It is positive semidefinite and its diagonal blocks each have trace one. The displayed coefficient max(|d+e|, |d-e|, |a-f|) equals |a-f| in this case for all a,f in [0,1]. IsLeast expresses both the witness and the universal lower bound. Questions (i) and (iii) ask about the supremum and mode.",
+  "source_digest": "4a9f636fac36ce403c2b1d890c194be98d911fa80c8e9ac52837a85d6c992eb5",
+  "target_id": "proposition"
+}

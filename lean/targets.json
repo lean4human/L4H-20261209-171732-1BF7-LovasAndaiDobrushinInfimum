@@ -24,6 +24,30 @@
           "value": "给定量子比特信道的经典转移概率，本题确定与之相容的最小迹距离收缩系数，并断言存在一个相容的信道达到该最小值。"
         }
       },
+      "review": {
+        "boundary_cases": "Each parameter can equal 0 or 1 and the two parameters may coincide. At d = e = 0 the Choi matrix remains positive semidefinite when entries vanish. Equal state pairs contribute zero and leave the real supremum unchanged.",
+        "correspondence": {
+          "conclusion": "The classical coefficient |a-f| is a lower bound for every channel in the fiber and is attained by a channel in that fiber.",
+          "correspondence": "The target uses the state subtype, CPTP structure, four fiber equations, trace norm, real supremum and IsLeast of the coefficient image to express the frozen manuscript.",
+          "definitions": "The paper defines qubit states, CPTP maps and the trace-norm ratio in the introduction. Equation (2) specifies both Choi block diagonals.",
+          "hypotheses": "The real parameters a and f are independently in [0,1]. The qubit channels are complex CPTP maps with prescribed output diagonals on the two basis projections.",
+          "reviewer": "site-review--4H-P0OX6_DL3nHI6VgjbqNCqleaHQxLZ8fq-C15xas",
+          "scope": "The target covers the complex CPTP domain of the opening definition. The opening characterization on p. 6 and the weak inequalities on p. 17 include singular Choi matrices. The numerical estimates of the infimum in Section 3.3 use unital channels.",
+          "source_statement": "Lovas and Andai, arXiv:1607.01215v1, Section 3.3 question (ii) on page 16 and Conjecture 1 on page 17, with the attained formulation in the frozen manuscript."
+        },
+        "dependencies": "The frozen target uses Mathlib complete positivity, finite matrix order and trace, continuous functional calculus and the real supremum. The parallel TrureTuring result supplies a fixed proof citation.",
+        "domains": "The target uses real parameters, complex matrices indexed by Fin 2, positive semidefinite trace-one states, and completely positive complex-linear trace-preserving maps.",
+        "evidence": {
+          "audit_sha256": "cce7469c344c7b9a7020a03811cb227a75ee06d8e4394f6db52c914e3ae3a85f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6b72a9e250858b84034b19660a35f662e2019706482f14bc862bd1cab210f1d"
+        },
+        "nonvacuity": "The two distinct basis projectors give a trace-norm denominator of two. Theorem 5 exhibits a family with CPTP member diag(a, 1-a, f, 1-f) at d = e = 0 for every admissible pair.",
+        "preparer": "site-publication-0568ba7afebe25867d0ff6c14ebb4e5c262421b1",
+        "reviewer": "site-review--4H-P0OX6_DL3nHI6VgjbqNCqleaHQxLZ8fq-C15xas",
+        "source_sha256": "4a9f636fac36ce403c2b1d890c194be98d911fa80c8e9ac52837a85d6c992eb5",
+        "target_digest": "4112e17e9c7fc625695a1d1647495faa5cd20105b96e73490a5de5317671d596"
+      },
       "source": {
         "authors": [
           "Attila Lovas",
@@ -35,7 +59,7 @@
         "revision": "0568ba7afebe25867d0ff6c14ebb4e5c262421b1",
         "sha256": "4a9f636fac36ce403c2b1d890c194be98d911fa80c8e9ac52837a85d6c992eb5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4112e17e9c7fc625695a1d1647495faa5cd20105b96e73490a5de5317671d596"
     }
   }

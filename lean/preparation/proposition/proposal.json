@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $a,f\\in[0,1]$, let $\\mathcal Q_{\\mathbb C}(a,f)$ consist of the complex qubit channels $Q$ such that the diagonals of $Q(E_{00})$ and $Q(E_{11})$ are $(a,1-a)$ and $(f,1-f)$ respectively.",
+      "id": "parameters",
+      "lean_fragment": "∀ a f : ℝ, 0 ≤ a → a ≤ 1 → 0 ≤ f → f ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A qubit state is a positive semidefinite complex $2\\times 2$ matrix of trace one.",
+      "id": "states",
+      "lean_fragment": "def LovasAndaiDobrushin.State :=\n  {ρ : CStarMatrix (Fin 2) (Fin 2) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is a completely positive trace-preserving complex-linear map on $2\\times 2$ matrices, so its Choi matrix is positive semidefinite.",
+      "id": "channels",
+      "lean_fragment": "structure LovasAndaiDobrushin.Channel where\n  toCompletelyPositiveMap :\n    CompletelyPositiveMap (CStarMatrix (Fin 2) (Fin 2) ℂ) (CStarMatrix (Fin 2) (Fin 2) ℂ)\n  trace_preserving : ∀ X : CStarMatrix (Fin 2) (Fin 2) ℂ,\n    Matrix.trace (toCompletelyPositiveMap X) = Matrix.trace X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $a,f\\in[0,1]$, let $\\mathcal Q_{\\mathbb C}(a,f)$ consist of the complex qubit channels $Q$ such that the diagonals of $Q(E_{00})$ and $Q(E_{11})$ are $(a,1-a)$ and $(f,1-f)$ respectively. Here $E_{ii}$ is the projection onto the $i$th standard basis vector of $\\mathbb C^2$, with $i\\in\\{0,1\\}$. The paper writes the underlying classical transition matrix with rows $(1-a,a)$ and $(1-f,f)$.",
+      "id": "classical-fiber",
+      "lean_fragment": "noncomputable def LovasAndaiDobrushin.classicalFiber (a f : ℝ) :\n    Set LovasAndaiDobrushin.Channel :=\n  {Q | LovasAndaiDobrushin.act Q (Matrix.single 0 0 1) 0 0 = (a : ℂ) ∧\n       LovasAndaiDobrushin.act Q (Matrix.single 0 0 1) 1 1 = 1 - (a : ℂ) ∧\n       LovasAndaiDobrushin.act Q (Matrix.single 1 1 1) 0 0 = (f : ℂ) ∧\n       LovasAndaiDobrushin.act Q (Matrix.single 1 1 1) 1 1 = 1 - (f : ℂ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace norm is $\\lVert X\\rVert_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$. The factor $1/2$ in trace distance cancels in the ratio.",
+      "id": "trace-norm",
+      "lean_fragment": "noncomputable def LovasAndaiDobrushin.traceNorm (X : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  RCLike.re (CFC.sqrt (Xᴴ * X)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $Q$, define its trace-distance contraction coefficient by\n$$\n\\eta^{\\mathrm{Tr}}(Q)=\\sup_{\\rho,\\sigma}\n\\frac{\\lVert Q(\\rho)-Q(\\sigma)\\rVert_1}{\\lVert\\rho-\\sigma\\rVert_1},\n$$\nwhere $\\rho,\\sigma$ range over all qubit density states and equal pairs contribute zero.",
+      "id": "coefficient",
+      "lean_fragment": "noncomputable def LovasAndaiDobrushin.dobrushin (Q : LovasAndaiDobrushin.Channel) : ℝ :=\n  sSup {x : ℝ | ∃ ρ σ : LovasAndaiDobrushin.State,\n    x = LovasAndaiDobrushin.traceNorm\n          (CStarMatrix.ofMatrix.symm (Q.toCompletelyPositiveMap ρ.1) -\n           CStarMatrix.ofMatrix.symm (Q.toCompletelyPositiveMap σ.1)) /\n        LovasAndaiDobrushin.traceNorm\n          (CStarMatrix.ofMatrix.symm ρ.1 - CStarMatrix.ofMatrix.symm σ.1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 1 asserts that\n$$\n\\inf_{Q\\in\\mathcal Q_{\\mathbb C}(a,f)}\\eta^{\\mathrm{Tr}}(Q)=|a-f|,\n$$\nthe trace-distance contraction coefficient of the underlying classical channel. The Lean target expresses the attained form of this equality. Every $Q$ in the fiber satisfies $\\eta^{\\mathrm{Tr}}(Q)\\ge |a-f|$, and some $Q$ in the fiber satisfies $\\eta^{\\mathrm{Tr}}(Q)=|a-f|$.",
+      "id": "least-value",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a f : ℝ, 0 ≤ a → a ≤ 1 → 0 ≤ f → f ≤ 1 →\n    IsLeast (LovasAndaiDobrushin.dobrushin '' LovasAndaiDobrushin.classicalFiber a f) |a - f|",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0568ba7afebe25867d0ff6c14ebb4e5c262421b1",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies the full complex CPTP fiber, the universal lower bound and a compatible channel realizing that bound.",
+      "credit": "Attila Lovas and Attila Andai ask question (ii) on p. 16 and state Conjecture 1 on p. 17 of arXiv:1607.01215v1. Equation (7) on p. 15 gives the lower bound on the full complex CPTP fiber. The channel family displayed in the proof of Theorem 5 on p. 17 attains that bound at d = e = 0. Their numerical estimates of the infimum use unital channels. The fixed TrureTuring declaration proves the attained equality in Lean.",
+      "motivation": "Prescribed classical transition probabilities constrain the smallest trace-distance contraction coefficient possible for a compatible qubit channel.",
+      "statement": "For every $a,f\\in[0,1]$, let $\\mathcal Q_{\\mathbb C}(a,f)$ consist of the complex qubit channels $Q$ such that the diagonals of $Q(E_{00})$ and $Q(E_{11})$ are $(a,1-a)$ and $(f,1-f)$ respectively. Here $E_{ii}$ is the projection onto the $i$th standard basis vector of $\\mathbb C^2$, with $i\\in\\{0,1\\}$. The paper writes the underlying classical transition matrix with rows $(1-a,a)$ and $(1-f,f)$.\n\nFor each $Q$, define its trace-distance contraction coefficient by\n$$\n\\eta^{\\mathrm{Tr}}(Q)=\\sup_{\\rho,\\sigma}\n\\frac{\\lVert Q(\\rho)-Q(\\sigma)\\rVert_1}{\\lVert\\rho-\\sigma\\rVert_1},\n$$\nwhere $\\rho,\\sigma$ range over all qubit density states and equal pairs contribute zero.\n\nConjecture 1 asserts that\n$$\n\\inf_{Q\\in\\mathcal Q_{\\mathbb C}(a,f)}\\eta^{\\mathrm{Tr}}(Q)=|a-f|,\n$$\nthe trace-distance contraction coefficient of the underlying classical channel. The Lean target expresses the attained form of this equality. Every $Q$ in the fiber satisfies $\\eta^{\\mathrm{Tr}}(Q)\\ge |a-f|$, and some $Q$ in the fiber satisfies $\\eta^{\\mathrm{Tr}}(Q)=|a-f|$.",
+      "title": "Lovas–Andai Conjecture 1 on the least quantum Dobrushin coefficient over a fixed classical channel"
+    },
+    "zh": {
+      "contribution": "形式目标覆盖给定经典转移概率的全部复量子比特完全正保迹信道，同时要求统一下界和实现该下界的信道。",
+      "credit": "Attila Lovas 与 Attila Andai 在 arXiv:1607.01215v1 第 16 页提出第 (ii) 问，第 17 页陈述猜想 1。第 15 页式 (7) 给出整条复 CPTP 纤维的下界，第 17 页定理 5 证明中的信道族在 d = e = 0 时达到该下界。原文对下确界的数值估计使用保单位信道。TrureTuring 的固定声明在 Lean 中证明了可达的等式。",
+      "motivation": "在给定经典转移概率时，最小迹距离收缩系数刻画相容的量子比特信道可达到的收缩程度。",
+      "statement": "对任意 $a,f\\in[0,1]$，设 $\\mathcal Q_{\\mathbb C}(a,f)$ 为满足下列条件的所有复量子比特信道 $Q$ 的集合。$Q(E_{00})$ 与 $Q(E_{11})$ 的对角线分别为 $(a,1-a)$ 与 $(f,1-f)$。这里 $E_{ii}$ 是到 $\\mathbb C^2$ 的第 $i$ 个标准基向量所张成子空间的投影，$i\\in\\{0,1\\}$。原论文将底层经典转移矩阵的两行写为 $(1-a,a)$ 与 $(1-f,f)$。\n\n对每个 $Q$，定义其迹距离收缩系数\n$$\n\\eta^{\\mathrm{Tr}}(Q)=\\sup_{\\rho,\\sigma}\n\\frac{\\lVert Q(\\rho)-Q(\\sigma)\\rVert_1}{\\lVert\\rho-\\sigma\\rVert_1},\n$$\n其中 $\\rho,\\sigma$ 遍历所有量子比特密度态，相同的态对按零计。\n\n猜想 1 断言\n$$\n\\inf_{Q\\in\\mathcal Q_{\\mathbb C}(a,f)}\\eta^{\\mathrm{Tr}}(Q)=|a-f|,\n$$\n即这个下确界等于底层经典信道的迹距离收缩系数。Lean 目标还要求下确界可达。集合中每个 $Q$ 均满足 $\\eta^{\\mathrm{Tr}}(Q)\\ge |a-f|$，且其中存在一个 $Q$ 满足 $\\eta^{\\mathrm{Tr}}(Q)=|a-f|$。",
+      "title": "固定经典信道上的最小量子 Dobrushin 系数（Lovas–Andai 猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171732-1BF7-LovasAndaiDobrushinInfimum",
+  "review_scope": {
+    "boundary_cases": "Each parameter can equal 0 or 1 and the two parameters may coincide. At d = e = 0 the Choi matrix remains positive semidefinite when entries vanish. Equal state pairs contribute zero and leave the real supremum unchanged.",
+    "correspondence": {
+      "conclusion": "The classical coefficient |a-f| is a lower bound for every channel in the fiber and is attained by a channel in that fiber.",
+      "correspondence": "The target uses the state subtype, CPTP structure, four fiber equations, trace norm, real supremum and IsLeast of the coefficient image to express the frozen manuscript.",
+      "definitions": "The paper defines qubit states, CPTP maps and the trace-norm ratio in the introduction. Equation (2) specifies both Choi block diagonals.",
+      "hypotheses": "The real parameters a and f are independently in [0,1]. The qubit channels are complex CPTP maps with prescribed output diagonals on the two basis projections.",
+      "reviewer": "site-review--4H-P0OX6_DL3nHI6VgjbqNCqleaHQxLZ8fq-C15xas",
+      "scope": "The target covers the complex CPTP domain of the opening definition. The opening characterization on p. 6 and the weak inequalities on p. 17 include singular Choi matrices. The numerical estimates of the infimum in Section 3.3 use unital channels.",
+      "source_statement": "Lovas and Andai, arXiv:1607.01215v1, Section 3.3 question (ii) on page 16 and Conjecture 1 on page 17, with the attained formulation in the frozen manuscript."
+    },
+    "dependencies": "The frozen target uses Mathlib complete positivity, finite matrix order and trace, continuous functional calculus and the real supremum. The parallel TrureTuring result supplies a fixed proof citation.",
+    "domains": "The target uses real parameters, complex matrices indexed by Fin 2, positive semidefinite trace-one states, and completely positive complex-linear trace-preserving maps.",
+    "nonvacuity": "The two distinct basis projectors give a trace-norm denominator of two. Theorem 5 exhibits a family with CPTP member diag(a, 1-a, f, 1-f) at d = e = 0 for every admissible pair.",
+    "preparer": "site-publication-0568ba7afebe25867d0ff6c14ebb4e5c262421b1",
+    "reviewer": "site-review--4H-P0OX6_DL3nHI6VgjbqNCqleaHQxLZ8fq-C15xas",
+    "source_sha256": "4a9f636fac36ce403c2b1d890c194be98d911fa80c8e9ac52837a85d6c992eb5",
+    "target_digest": "4112e17e9c7fc625695a1d1647495faa5cd20105b96e73490a5de5317671d596"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Attila Lovas",
+      "Attila Andai"
+    ],
+    "locator": "§3.3, question (ii), p. 16, and Conjecture 1, p. 17. See the introduction, p. 2, for the coefficient and §2.1, equation (2), p. 6, for the channel parameters.",
+    "path": "README.md",
+    "prior_credit": "Attila Lovas and Attila Andai posed question (ii) and stated Conjecture 1 in arXiv:1607.01215v1. On the full complex CPTP domain of their opening definition, equation (7) gives the universal lower bound and the channel family in the proof of Theorem 5 attains it at d = e = 0. Their numerical study concerns unital channels. The cited TrureTuring declaration gives a fixed Lean proof of the lower bound and attainment for all parameters in the closed unit interval.",
+    "revision": "0568ba7afebe25867d0ff6c14ebb4e5c262421b1",
+    "sha256": "4a9f636fac36ce403c2b1d890c194be98d911fa80c8e9ac52837a85d6c992eb5"
+  },
+  "source_digest": "4a9f636fac36ce403c2b1d890c194be98d911fa80c8e9ac52837a85d6c992eb5",
+  "sources": {
+    "README.md": {
+      "sha256": "4a9f636fac36ce403c2b1d890c194be98d911fa80c8e9ac52837a85d6c992eb5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped CStarAlgebra ComplexOrder MatrixOrder\n\n/-- A qubit state is a positive semidefinite complex matrix of trace one. -/\ndef LovasAndaiDobrushin.State :=\n  {ρ : CStarMatrix (Fin 2) (Fin 2) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- A qubit channel is a completely positive complex-linear map preserving trace. -/\nstructure LovasAndaiDobrushin.Channel where\n  toCompletelyPositiveMap :\n    CompletelyPositiveMap (CStarMatrix (Fin 2) (Fin 2) ℂ) (CStarMatrix (Fin 2) (Fin 2) ℂ)\n  trace_preserving : ∀ X : CStarMatrix (Fin 2) (Fin 2) ℂ,\n    Matrix.trace (toCompletelyPositiveMap X) = Matrix.trace X\n\n/-- The action of a qubit channel in matrix coordinates. -/\nnoncomputable def LovasAndaiDobrushin.act\n    (Q : LovasAndaiDobrushin.Channel) (X : Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin 2) (Fin 2) ℂ :=\n  CStarMatrix.ofMatrix.symm (Q.toCompletelyPositiveMap (CStarMatrix.ofMatrix X))\n\n/-- The classical fiber from equation (2) and §3.3 of Lovas and Andai. -/\nnoncomputable def LovasAndaiDobrushin.classicalFiber (a f : ℝ) :\n    Set LovasAndaiDobrushin.Channel :=\n  {Q | LovasAndaiDobrushin.act Q (Matrix.single 0 0 1) 0 0 = (a : ℂ) ∧\n       LovasAndaiDobrushin.act Q (Matrix.single 0 0 1) 1 1 = 1 - (a : ℂ) ∧\n       LovasAndaiDobrushin.act Q (Matrix.single 1 1 1) 0 0 = (f : ℂ) ∧\n       LovasAndaiDobrushin.act Q (Matrix.single 1 1 1) 1 1 = 1 - (f : ℂ)}\n\n/-- The trace norm of a complex matrix, Tr[√(Xᴴ X)]. -/\nnoncomputable def LovasAndaiDobrushin.traceNorm (X : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  RCLike.re (CFC.sqrt (Xᴴ * X)).trace\n\n/-- The supremum of trace-norm ratios over pairs of qubit states. Lean sends 0 / 0 to 0. -/\nnoncomputable def LovasAndaiDobrushin.dobrushin (Q : LovasAndaiDobrushin.Channel) : ℝ :=\n  sSup {x : ℝ | ∃ ρ σ : LovasAndaiDobrushin.State,\n    x = LovasAndaiDobrushin.traceNorm\n          (CStarMatrix.ofMatrix.symm (Q.toCompletelyPositiveMap ρ.1) -\n           CStarMatrix.ofMatrix.symm (Q.toCompletelyPositiveMap σ.1)) /\n        LovasAndaiDobrushin.traceNorm\n          (CStarMatrix.ofMatrix.symm ρ.1 - CStarMatrix.ofMatrix.symm σ.1)}\n\n/-- Lovas–Andai Conjecture 1, with attainment of the infimum. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a f : ℝ, 0 ≤ a → a ≤ 1 → 0 ≤ f → f ≤ 1 →\n    IsLeast (LovasAndaiDobrushin.dobrushin '' LovasAndaiDobrushin.classicalFiber a f) |a - f|\n",
+    "state": "preparing",
+    "target_digest": "4112e17e9c7fc625695a1d1647495faa5cd20105b96e73490a5de5317671d596"
+  },
+  "target_id": "proposition"
+}
