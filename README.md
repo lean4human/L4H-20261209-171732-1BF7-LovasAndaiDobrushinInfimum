@@ -25,6 +25,35 @@ Attila Lovas and Attila Andai, Volume of the space of qubit channels and some ne
 
 A qubit state is a positive semidefinite complex $2\times 2$ matrix of trace one. A qubit channel is a completely positive trace-preserving complex-linear map on $2\times 2$ matrices, so its Choi matrix is positive semidefinite. The parameter interval $[0,1]$ includes both endpoints. The trace norm is $\lVert X\rVert_1=\operatorname{Tr}\sqrt{X^\dagger X}$. The factor $1/2$ in trace distance cancels in the ratio.
 
+## Source attribution
+
+Authors: Attila Lovas, Attila Andai
+
+Location: §3.3, question (ii), p. 16, and Conjecture 1, p. 17. See the introduction, p. 2, for the coefficient and §2.1, equation (2), p. 6, for the channel parameters.
+
+Registration kind: `written-result`
+
+Attila Lovas and Attila Andai posed question (ii) and stated Conjecture 1 in arXiv:1607.01215v1. On the full complex CPTP domain of their opening definition, equation (7) gives the universal lower bound and the channel family in the proof of Theorem 5 attains it at d = e = 0. Their numerical study concerns unital channels. The cited TrureTuring declaration gives a fixed Lean proof of the lower bound and attainment for all parameters in the closed unit interval.
+
+Previous manuscript commit: `b6fde77a62624d3d6a593c69a27dec61fde8e947`
+
+## 中文题面
+
+对任意 $a,f\in[0,1]$，设 $\mathcal Q_{\mathbb C}(a,f)$ 为满足下列条件的所有复量子比特信道 $Q$ 的集合。$Q(E_{00})$ 与 $Q(E_{11})$ 的对角线分别为 $(a,1-a)$ 与 $(f,1-f)$。这里 $E_{ii}$ 是到 $\mathbb C^2$ 的第 $i$ 个标准基向量所张成子空间的投影，$i\in\{0,1\}$。原论文将底层经典转移矩阵的两行写为 $(1-a,a)$ 与 $(1-f,f)$。
+
+对每个 $Q$，定义其迹距离收缩系数
+$$
+\eta^{\mathrm{Tr}}(Q)=\sup_{\rho,\sigma}
+\frac{\lVert Q(\rho)-Q(\sigma)\rVert_1}{\lVert\rho-\sigma\rVert_1},
+$$
+其中 $\rho,\sigma$ 遍历所有量子比特密度态，相同的态对按零计。
+
+猜想 1 断言
+$$
+\inf_{Q\in\mathcal Q_{\mathbb C}(a,f)}\eta^{\mathrm{Tr}}(Q)=|a-f|,
+$$
+即这个下确界等于底层经典信道的迹距离收缩系数。Lean 目标还要求下确界可达。集合中每个 $Q$ 均满足 $\eta^{\mathrm{Tr}}(Q)\ge |a-f|$，且其中存在一个 $Q$ 满足 $\eta^{\mathrm{Tr}}(Q)=|a-f|$。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
